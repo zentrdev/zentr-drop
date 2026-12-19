@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+data/
+logs/
+*.pem
+*.key
+node_modules/
+dist/
+.DS_Store
+coverage/
+
+# Local artifacts and runtime state
+outputs/
+work/
+backups/
+config/
+*.log
+.dev.vars*
+.wrangler/
+*.env
+*.p12
+*.pfx

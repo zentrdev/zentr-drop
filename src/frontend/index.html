@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Free browser-based end-to-end encrypted file and text sharing by independent developer Alexander. Share up to 10 GiB, no account, no ads. Temporary links last 30 minutes.">
+    <link rel="canonical" href="https://drop.zentr.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://drop.zentr.dev/">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Zentr Drop — Free encrypted file sharing">
+    <meta property="og:description" content="Share up to 10 GiB with browser-based end-to-end encryption. No account or ads. Links expire after 30 minutes.">
+    <meta property="og:image" content="https://drop.zentr.dev/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zentr Drop — Free encrypted file sharing">
+    <meta name="twitter:description" content="Free browser-based encrypted sharing by an independent developer. No account or ads.">
+    <meta name="twitter:image" content="https://drop.zentr.dev/assets/og.png">
+    <title>Zentr Drop — Free end-to-end encrypted file sharing</title>
+    <link rel="stylesheet" href="/assets/styles-current.css">
+  </head>
+  <body>
+    <main class="shell" id="app">
+      <header>
+        <a class="back-home" href="https://zentr.dev" aria-label="Back to zentr.dev"><span>←</span> zentr.dev</a>
+        <a class="brand" href="/" aria-label="Zentr Drop home"><i></i> drop</a>
+        <div class="header-actions"><div class="lifetime" aria-label="Drop lifetime"><i></i> 30:00</div><a class="auth-link" data-auth-login href="/auth/login?returnTo=/" hidden>Sign in</a><button class="auth-link" data-auth-logout hidden>Sign out</button></div>
+      </header>
+
+      <section class="hero" data-view="home">
+        <div class="hero-heading"><div class="drop-mark" aria-hidden="true">d/</div><span class="hero-edition">good things, shared.</span></div>
+        <h1>Drop <span>something.</span></h1>
+        <div class="actions">
+          <button class="upload" data-upload>
+            <span class="action-number" aria-hidden="true">01 / FILES</span>
+            <span class="folder-scene" aria-hidden="true"><span class="folder-orbit"></span><span class="folder-sheet sheet-back"></span><span class="folder-sheet sheet-front"></span><span class="folder-back"></span><span class="folder-face"><span>↑</span></span><span class="folder-spark spark-one">+</span><span class="folder-spark spark-two">+</span></span>
+            <span class="action-bottom"><strong>Upload files</strong><span class="action-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="type" data-type>
+            <span class="action-number" aria-hidden="true">02 / TEXT</span>
+            <span class="text-glyph" aria-hidden="true">Aa<span class="text-cursor"></span></span>
+            <span class="action-bottom"><strong>Type text</strong><span class="action-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="shorten" data-shorten>
+            <span class="action-number" aria-hidden="true">03 / LINK</span>
+            <span class="link-glyph" aria-hidden="true"><i></i><i></i></span>
+            <span class="action-bottom"><strong>Shorten URL</strong><span class="action-arrow" aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <div class="privacy-note"><span>◇</span> end-to-end encrypted</div>
+        <label class="permanent-option" data-permanent-option hidden><span class="permanent-label">Permanent drop</span><input type="checkbox" role="switch" aria-label="Permanent drop" data-permanent><span class="permanent-switch" aria-hidden="true"></span></label>
+        <input type="file" multiple hidden data-file-input>
+      </section>
+
+      <section class="composer" data-view="url" hidden>
+        <button class="view-back" data-back aria-label="Back to drop options">←</button>
+        <div class="view-icon">↗</div>
+        <h1>Short <span>link.</span></h1>
+        <label for="url-input">Destination URL</label>
+        <input id="url-input" class="url-input" data-url-input type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/something" spellcheck="false">
+        <div class="composer-foot composer-foot-end"><button class="primary" data-create-url>Shorten URL <span>→</span></button></div>
+      </section>
+
+      <section class="composer" data-view="text" hidden>
+        <button class="view-back" data-back aria-label="Back to upload options">←</button>
+        <div class="view-icon">T</div>
+        <h1>Text <span>drop.</span></h1>
+        <label for="drop-input">Your text</label>
+        <textarea id="drop-input" data-text-input placeholder="Type or paste…" spellcheck="true"></textarea>
+        <div class="composer-foot"><small><span data-char-count>0</span></small><button class="primary" data-create-text>Create drop <span>→</span></button></div>
+      </section>
+
+      <section class="progress-view" data-view="progress" hidden>
+        <div class="portal-scene" data-upload-portal aria-hidden="true" hidden>
+          <div class="portal-beam"></div>
+          <div class="data-stream stream-input">
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="01001010 10110101 00111001 01100110 "></span></span>
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="10110010 00101101 11001010 01011001 "></span></span>
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="01101001 10010110 01010011 10100101 "></span></span>
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="11001001 01101010 10010101 00110110 "></span></span>
+          </div>
+          <div class="data-stream stream-output">
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="9fA3 k7Mx Q2vN 8cR5 y1Hj B6pZ "></span></span>
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="d4Wq L9sE 3bT8 n5Kx U7cM a2Fv "></span></span>
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="X8rP 2mY6 e9Jw C3zA h7Vt 5qNd "></span></span>
+            <span class="stream-lane"><span class="stream-ribbon" data-symbols="6uGk R1fB w4S9 j8Dq 0xNe M5aH "></span></span>
+          </div>
+          <div class="encryption-portal"><span class="portal-halo"></span><span class="portal-ring"></span><span class="portal-inner"></span><i class="portal-particle particle-one"></i><i class="portal-particle particle-two"></i><i class="portal-particle particle-three"></i></div>
+        </div>
+        <div class="orbit" data-progress-orbit><span></span></div>
+        <h1 data-progress-title>Creating drop…</h1>
+        <div class="progress-track"><i data-progress-bar></i></div>
+        <p data-progress-copy aria-live="polite"></p>
+      </section>
+
+      <section class="result" data-view="result" hidden>
+        <div class="success-mark">✓</div>
+        <h1 data-result-heading>Drop <span>ready.</span></h1>
+        <div class="link-box"><code data-result-url></code><button data-copy-link>Copy</button></div>
+        <div class="result-actions"><a class="primary" data-open target="_blank" rel="noopener"><span data-open-label>Open drop</span> <span>↗</span></a><button class="secondary" data-copy-link>Copy link</button></div>
+        <div class="shorten-drop-action" data-shorten-drop-action hidden>
+          <button class="text-link shorten-drop-button" data-shorten-drop>Shorten this drop URL <span>↗</span></button>
+        </div>
+        <div class="countdown" data-expiry-block><small data-expiry-label>expires in</small><strong data-countdown>30:00</strong><div data-expiry-track><i data-countdown-bar></i></div></div>
+        <button class="text-link" data-another>New drop</button>
+        <button class="text-link danger-link" data-delete-result hidden>Delete drop</button>
+      </section>
+
+      <div class="drop-overlay" data-drop-overlay><div><span>↓</span><strong>Drop files</strong></div></div>
+      <div class="toast" role="status" aria-live="polite" data-toast></div>
+      <footer class="discovery-footer"><p>Free, browser-based encrypted sharing by an independent developer.</p><nav><a href="https://docs.zentr.dev/projects/drop">Docs &amp; FAQ</a> · <a href="/security">Security</a></nav></footer>
+    </main>
+    <script type="module" src="/assets/app-current.js"></script>
+  </body>
+</html>
