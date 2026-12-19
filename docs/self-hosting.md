@@ -8,8 +8,8 @@ Download the **selfhost ZIP** and **SHA256SUMS** from [Releases](https://github.
 
 ```sh
 sha256sum -c SHA256SUMS
-unzip zentr-drop-1.0.1-selfhost.zip
-cd zentr-drop-1.0.1
+unzip zentr-drop-1.0.2-selfhost.zip
+cd zentr-drop-1.0.2
 cp selfhost.env.example selfhost.env
 npm ci --omit=dev --ignore-scripts
 node --env-file=selfhost.env dist/server.js
@@ -23,17 +23,17 @@ From the project root, copy the example once and edit it before starting.
 
 ```sh
 cp selfhost.env.example selfhost.env
-docker build -t zentr-drop:1.0.1 .
+docker build -t zentr-drop:1.0.2 .
 docker run -d --name zentr-drop --restart unless-stopped \
   --env-file selfhost.env -p 127.0.0.1:8788:8788 \
-  -v zentr-drop-data:/app/data zentr-drop:1.0.1
+  -v zentr-drop-data:/app/data zentr-drop:1.0.2
 ```
 
 Open [your local instance](http://127.0.0.1:8788) or check `curl -f http://127.0.0.1:8788/health`. If that port is taken, change the host port and `PUBLIC_ORIGIN` together. Keep port 8788 inside the container.
 
 ## Required credit
 
-Keep **Powered by [Zentr Drop](https://drop.zentr.dev/)** visible and clickable in the footer of every page, including custom themes. See the [attribution requirement](../NOTICE.md).
+Keep the linked **Powered by [Zentr Drop](https://drop.zentr.dev/)** footer or use another prominent display that meets section 14 of [CPAL-1.0](../LICENSE). When deploying for others, make the corresponding covered source available. If you modify Drop, provide your version and document the changes. See [NOTICE.md](../NOTICE.md).
 
 ## Make it yours
 

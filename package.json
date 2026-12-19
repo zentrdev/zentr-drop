@@ -1,6 +1,6 @@
 {
   "name": "zentr-drop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -22,5 +22,10 @@
   },
   "engines": {
     "node": ">=20.11"
+  },
+  "license": "CPAL-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zentrdev/zentr-drop.git"
   }
 }
