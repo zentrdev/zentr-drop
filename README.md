@@ -60,6 +60,10 @@ node --env-file=.env dist/server.js
 - Set `DROP_TTL_SECONDS` to change ordinary retention. Expired drops leave an ID and timestamps for seven days by default so old links can report expiry.
 - Optional permanent drops require allowlisted accounts. [Sign-in](src/auth.ts) uses Zentr’s OIDC issuer and client ID. Review these settings, the public site links and the security contact before hosting under another domain.
 
+## Required attribution
+
+Self-hosted and modified versions must display **Powered by [Zentr Drop](https://drop.zentr.dev/)** in every page footer. See [NOTICE.md](NOTICE.md) for the full requirement.
+
 ## Development
 
 | Area | Start here |

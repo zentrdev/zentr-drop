@@ -6,3 +6,4 @@
 !src/**
 !scripts/
 !scripts/copy-static.mjs
+!NOTICE.md

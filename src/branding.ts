@@ -1,5 +1,8 @@
 import { escapeHtml } from './security.js'
 
+export const credit = '<span class="drop-credit">Powered by <a href="https://drop.zentr.dev/" target="_blank" rel="noopener noreferrer">Zentr Drop</a></span>'
+export const creditFooter = `<footer class="credit-footer">${credit}</footer>`
+
 export function loadBrand(env: NodeJS.ProcessEnv) {
   if (env.SELF_HOSTED !== 'true') return undefined
   const accent = env.DROP_ACCENT || '#8b5cf6'
@@ -40,5 +43,5 @@ export function themedHome(html: string, brand: Brand, origin: string, ttl: numb
     .replace(/<a class="back-home".*\n\s*<a class="brand".*<\/a>/, () => header)
     .replace('good things, shared.', () => brand.tagline)
     .replaceAll('30:00', clock)
-    .replace(/<footer .*<\/footer>/, '<footer class="discovery-footer"><p>Powered by Zentr Drop</p><a href="/security">Privacy</a></footer>')
+    .replace(/<footer .*<\/footer>/, '<footer class="discovery-footer"><p><!-- drop-credit --></p><a href="/security">Privacy</a></footer>')
 }

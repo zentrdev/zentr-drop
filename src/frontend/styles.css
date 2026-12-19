@@ -270,3 +270,22 @@ textarea::placeholder { color:var(--faint); }
 .discovery-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#827a90;font:10px/1.7 var(--mono);padding:24px 0;border-top:1px solid var(--border)}.discovery-footer p{margin:0;max-width:370px}.discovery-footer nav{white-space:nowrap}.discovery-footer a,.discovery a{color:#b58aff}.discovery-footer a{text-decoration:none}.discovery-footer a:hover{text-decoration:underline}.discovery{max-width:850px;margin:0 auto;padding:40px 24px;line-height:1.7}.discovery h1{font-size:36px}.discovery h2{margin-top:36px}.discovery h3{margin-top:24px}.discovery p{color:#b3aabb}.discovery nav{margin-bottom:40px}
 @media(max-width:640px){.discovery-footer{flex-direction:column;gap:10px;text-align:center;padding:22px 0}.hero{padding-bottom:34px}.header-actions{top:53px}.actions .action-number{font-size:8px;letter-spacing:.08em}}
 @media(max-width:360px){.actions button{padding:14px}.actions strong{font-size:13px}.actions .action-arrow{width:22px;height:22px}.hero-edition{font-size:8px}}
+
+footer.credit-footer {
+  display:flex;
+  justify-content:center;
+  margin-top:auto;
+  padding:22px 0;
+  border-top:1px solid var(--border);
+}
+footer .drop-credit {
+  color:#aaa7b8;
+  font:12px/1.6 var(--mono);
+  white-space:nowrap;
+}
+footer .drop-credit a {
+  color:var(--text);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+footer .drop-credit a:hover { color:var(--purple-light); }

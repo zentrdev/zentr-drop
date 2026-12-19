@@ -11,7 +11,7 @@ test('self-hosted branding is escaped, scoped and reflected on shared pages', as
   assert.match(html, /A &amp; B/)
   assert.match(html, /&lt;script&gt;/)
   assert.match(html, /1:30/)
-  assert.doesNotMatch(html, /zentr\.dev|<script>alert/)
+  assert.doesNotMatch(html.replace('https://drop.zentr.dev/', ''), /zentr\.dev|<script>alert/)
   const path = html.match(/\/assets\/styles-[a-f0-9]+\.css/)![0]
   const css = await (await app.request(path)).text()
   assert.match(css, /--purple:#38bdf8/)
@@ -29,4 +29,15 @@ test('self-hosted branding is escaped, scoped and reflected on shared pages', as
 test('branding does not accept arbitrary CSS', () => {
   assert.throws(() => loadBrand({ SELF_HOSTED: 'true', DROP_ACCENT: '#fff;}' }))
   assert.throws(() => loadBrand({ SELF_HOSTED: 'true', DROP_FONT: 'url(x)' }))
+})
+
+test('every theme retains one direct footer credit on home, privacy and error pages', async () => {
+  for (const brand of [undefined, loadBrand({ SELF_HOSTED: 'true', DROP_NAME: 'Night Shift', DROP_FONT: 'serif' })]) {
+    const app = createApp(loadConfig({ brand }))
+    for (const route of ['/', '/security', '/missing']) {
+      const html = await (await app.request(route)).text()
+      assert.equal(html.match(/class="drop-credit"/g)?.length, 1)
+      assert.match(html, /<footer[^>]*>[^]*?Powered by <a href="https:\/\/drop\.zentr\.dev\/"[^>]*>Zentr Drop<\/a>[^]*?<\/footer>/)
+    }
+  }
 })

@@ -13,6 +13,7 @@ ENV NODE_ENV=production SELF_HOSTED=true HOST=0.0.0.0 PORT=8788
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/dist dist
 COPY package.json ./
+COPY NOTICE.md ./
 RUN mkdir data && chown node:node data
 USER node
 VOLUME ["/app/data"]
