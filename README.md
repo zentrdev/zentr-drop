@@ -4,7 +4,7 @@
 
 Share files or a note with a link that expires in **30 minutes**. Drop encrypts the contents on your device before upload. Anyone with the complete link can open it in a browser without an account.
 
-[Open Drop](https://drop.zentr.dev) · [Documentation](https://docs.zentr.dev/projects/drop) · [Command line](cli/README.md) · [Protocol and privacy](docs/protocol.md)
+[Open Drop](https://drop.zentr.dev) · [Self-host](docs/self-hosting.md) · [Releases](https://github.com/zentrdev/zentr-drop/releases) · [Documentation](https://docs.zentr.dev/projects/drop) · [Command line](cli/README.md) · [Protocol and privacy](docs/protocol.md)
 
 ## What you can share
 
@@ -44,6 +44,8 @@ node cli/drop.mjs get "$link"
 Without `DROP_ORIGIN`, the CLI uses the hosted service. See the [CLI guide](cli/README.md) for multi-file uploads and downloads.
 
 ## Configure an instance
+
+For your own server, follow the [self-hosting guide](docs/self-hosting.md). It includes a prebuilt ZIP, Docker setup and theme settings. The instructions below describe the original Zentr configuration.
 
 [.env.example](.env.example) lists the defaults. The server reads process environment variables. To load a local file explicitly after building, use the following commands.
 

@@ -1,3 +1,4 @@
+import { themedStyles, themedHome } from './branding.js'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
@@ -15,24 +16,11 @@ import { parsePublicUrl, UrlSafetyService, type UrlSafetyChecker } from './url-s
 import { discoveryPage, applicationSchema } from './discovery.js'
 
 const frontend = (name: string) => readFileSync(fileURLToPath(new URL(`./frontend/${name}`, import.meta.url)), 'utf8')
-const styles = frontend('styles.css')
-// Never pair redesigned HTML with a browser/CDN-cached stylesheet from an older release.
-const stylesheetPath = `/assets/styles-${createHash('sha256').update(styles).digest('hex').slice(0, 12)}.css`
 const script = frontend('app.js')
 const scriptPath = `/assets/app-${createHash('sha256').update(script).digest('hex').slice(0, 12)}.js`
-const indexHtml = frontend('index.html').replaceAll('/assets/styles-current.css', stylesheetPath).replaceAll('/assets/app-current.js', scriptPath)
 const cryptoScript = frontend('crypto.js')
 const legacyScript = `(() => {\n${cryptoScript.replace(/^export /gm, '')}\n;${script.replace(/^import .*\n/, '')}\n})()`
 const ogImage = readFileSync(fileURLToPath(new URL('./frontend/og.png', import.meta.url)))
-
-const pageHeader = (right = '<div></div>') => `<header><a class="back-home" href="https://zentr.dev"><span>←</span> zentr.dev</a><a class="brand" href="/"><i></i> drop</a>${right}</header>`
-
-const gonePage = (status: number, title: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="theme-color" content="#000000"><title>${escapeHtml(title)} · zentr / drop</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="gone">${pageHeader()}<section class="gone-body"><div class="gone-mark">${status}</div><h1>${escapeHtml(title)}</h1><a class="primary" href="/">New drop <span>→</span></a></section></main></body></html>`
-
-const textPage = (text: string, id: string, expiresAt: number) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex,nofollow"><title>Text drop · zentr / drop</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="reader">${pageHeader(`<div class="expiry-pill"><i></i><span data-countdown="${expiresAt}">30:00</span></div>`)}<article id="drop-text">${escapeHtml(text)}</article><footer><button class="secondary" data-copy-text>Copy text</button><button class="secondary" data-copy-link>Copy link</button><a class="text-link" href="/">New drop</a></footer></main><script>window.__DROP__=${JSON.stringify({ id, expiresAt })}</script><script type="module" src="${scriptPath}"></script></body></html>`
-
-const encryptedPage = (type: 'file' | 'text', id: string, expiresAt: number | null) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex,nofollow"><title>Encrypted ${type} drop · zentr / drop</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="reader encrypted-reader" data-decrypt-view>${pageHeader(expiresAt === null ? '<div class="expiry-pill"><i></i>permanent</div>' : `<div class="expiry-pill"><i></i><span data-countdown="${expiresAt}">30:00</span></div>`)}<section class="decrypt-card"><div class="success-mark lock-mark">⌁</div><p class="eyebrow">end-to-end encrypted</p><h1 data-decrypt-title>Unlocking <span>drop.</span></h1><div class="progress-track"><i data-decrypt-bar></i></div><p class="decrypt-status" data-decrypt-status>Opening…</p><article id="drop-text" hidden></article><div class="file-list" data-file-list hidden></div><footer><button class="secondary" data-copy-text hidden>Copy text</button><button class="secondary" data-copy-link>Copy link</button><button class="secondary danger" data-delete-current hidden>Delete drop</button><a class="text-link" href="/">New drop</a></footer></section></main><div class="toast" role="status" aria-live="polite" data-toast></div><script>window.__DROP__=${JSON.stringify({ id, type, expiresAt, permanent: expiresAt === null, encrypted: true })}</script><script type="module" src="${scriptPath}"></script></body></html>`
-
 export const createApp = (
   config: Config,
   store = new DropStore(config),
@@ -40,11 +28,27 @@ export const createApp = (
   urlSafety: UrlSafetyChecker = new UrlSafetyService(),
   auth = new AuthService(config),
 ) => {
+  const { brand } = config
+  const base = frontend('styles.css')
+  const styles = brand ? themedStyles(base, brand) : base
+  // Never pair redesigned HTML with a browser/CDN-cached stylesheet from an older release.
+  const stylesheetPath = `/assets/styles-${createHash('sha256').update(styles).digest('hex').slice(0, 12)}.css`
+  const indexHtml = frontend('index.html').replaceAll('/assets/styles-current.css', stylesheetPath).replaceAll('/assets/app-current.js', scriptPath)
+
+  const homeLink = brand ? `<a class="back-home" href="/">← Home</a><a class="brand" href="/"><i></i> ${brand.name}</a>` : ''
+  const pageHeader = (right = '<div></div>') => brand ? `<header>${homeLink}${right}</header>` : `<header><a class="back-home" href="https://zentr.dev"><span>←</span> zentr.dev</a><a class="brand" href="/"><i></i> drop</a>${right}</header>`
+
+  const gonePage = (status: number, title: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="theme-color" content="#000000"><title>${escapeHtml(title)} · ${brand?.name || 'zentr / drop'}</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="gone">${pageHeader()}<section class="gone-body"><div class="gone-mark">${status}</div><h1>${escapeHtml(title)}</h1><a class="primary" href="/">New drop <span>→</span></a></section></main></body></html>`
+
+  const textPage = (text: string, id: string, expiresAt: number) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex,nofollow"><title>Text drop · ${brand?.name || 'zentr / drop'}</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="reader">${pageHeader(`<div class="expiry-pill"><i></i><span data-countdown="${expiresAt}">30:00</span></div>`)}<article id="drop-text">${escapeHtml(text)}</article><footer><button class="secondary" data-copy-text>Copy text</button><button class="secondary" data-copy-link>Copy link</button><a class="text-link" href="/">New drop</a></footer></main><script>window.__DROP__=${JSON.stringify({ id, expiresAt })}</script><script type="module" src="${scriptPath}"></script></body></html>`
+
+  const encryptedPage = (type: 'file' | 'text', id: string, expiresAt: number | null) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex,nofollow"><title>Encrypted ${type} drop · ${brand?.name || 'zentr / drop'}</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="reader encrypted-reader" data-decrypt-view>${pageHeader(expiresAt === null ? '<div class="expiry-pill"><i></i>permanent</div>' : `<div class="expiry-pill"><i></i><span data-countdown="${expiresAt}">30:00</span></div>`)}<section class="decrypt-card"><div class="success-mark lock-mark">⌁</div><p class="eyebrow">end-to-end encrypted</p><h1 data-decrypt-title>Unlocking <span>drop.</span></h1><div class="progress-track"><i data-decrypt-bar></i></div><p class="decrypt-status" data-decrypt-status>Opening…</p><article id="drop-text" hidden></article><div class="file-list" data-file-list hidden></div><footer><button class="secondary" data-copy-text hidden>Copy text</button><button class="secondary" data-copy-link>Copy link</button><button class="secondary danger" data-delete-current hidden>Delete drop</button><a class="text-link" href="/">New drop</a></footer></section></main><div class="toast" role="status" aria-live="polite" data-toast></div><script>window.__DROP__=${JSON.stringify({ id, type, expiresAt, permanent: expiresAt === null, encrypted: true })}</script><script type="module" src="${scriptPath}"></script></body></html>`
+
   const app = new Hono()
   const limiter = new RateLimiter(config.rateLimitWindowMs, config.rateLimitMax)
   const requestLimiter = new RateLimiter(60000, 4096)
   const expiresIso = (value: number | null) => value === null ? null : new Date(value).toISOString()
-  const sessionFor = (c: any) => auth.readSession(getCookie(c, authCookieNames.session))
+  const sessionFor = (c: any) => config.brand ? null : auth.readSession(getCookie(c, authCookieNames.session))
   const checkSameOrigin = (c: any) => {
     const origin = c.req.header('origin')
     if (origin && origin !== config.publicOrigin) throw new AppError('FORBIDDEN', 'That request is not allowed.', 403)
@@ -87,12 +91,22 @@ export const createApp = (
     await next()
   }
 
-  app.get('/', (c) => c.html(indexHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(applicationSchema)}</script></head>`)))
-  app.get('/about', (c) => c.redirect('https://docs.zentr.dev/projects/drop', 301))
-  app.get('/security', (c) => c.html(discoveryPage(true, config, stylesheetPath)))
-  app.get('/robots.txt', (c) => c.text('User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /auth/\nDisallow: /f/\nDisallow: /t/\nDisallow: /l/\nSitemap: https://drop.zentr.dev/sitemap.xml\n'))
-  app.get('/sitemap.xml', (c) => c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', '/security'].map(path => `<url><loc>https://drop.zentr.dev${path || '/'}</loc></url>`).join('') + '</urlset>', 200, { 'Content-Type': 'application/xml' }))
-  app.get('/.well-known/security.txt', (c) => c.text('Contact: mailto:support@zentr.dev\nExpires: 2027-10-01T00:00:00Z\nCanonical: https://drop.zentr.dev/.well-known/security.txt\nPolicy: https://drop.zentr.dev/security\nPreferred-Languages: en\n'))
+  if (brand) {
+    const home = themedHome(indexHtml, brand, config.publicOrigin, config.ttlMs / 1000, homeLink)
+    app.get('/', c => c.html(home))
+    app.get('/about', c => c.redirect('/security'))
+    app.get('/security', c => c.html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Privacy · ${brand.name}</title><link rel="stylesheet" href="${stylesheetPath}"></head><body><main class="shell">${pageHeader()}<section class="composer"><h1>Privacy</h1><p>Files and text are encrypted on your device. Anyone with the full link can read them. Short URL destinations are visible to the operator.</p><p>This server can observe identifiers, sizes, timestamps and connection details. Drops expire after ${config.ttlMs / 1000} seconds. Recipients can keep copies.</p></section></main></body></html>`))
+    app.get('/robots.txt', c => c.text('User-agent: *\nDisallow: /\n'))
+    app.all('/auth/*', c => c.notFound())
+    app.get('/api/auth/session', c => c.json({ authenticated: false, permanentAllowed: false, disabled: true }))
+  } else {
+    app.get('/', (c) => c.html(indexHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(applicationSchema)}</script></head>`)))
+    app.get('/about', (c) => c.redirect('https://docs.zentr.dev/projects/drop', 301))
+    app.get('/security', (c) => c.html(discoveryPage(true, config, stylesheetPath)))
+    app.get('/robots.txt', (c) => c.text('User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /auth/\nDisallow: /f/\nDisallow: /t/\nDisallow: /l/\nSitemap: https://drop.zentr.dev/sitemap.xml\n'))
+    app.get('/sitemap.xml', (c) => c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', '/security'].map(path => `<url><loc>https://drop.zentr.dev${path || '/'}</loc></url>`).join('') + '</urlset>', 200, { 'Content-Type': 'application/xml' }))
+    app.get('/.well-known/security.txt', (c) => c.text('Contact: mailto:support@zentr.dev\nExpires: 2027-10-01T00:00:00Z\nCanonical: https://drop.zentr.dev/.well-known/security.txt\nPolicy: https://drop.zentr.dev/security\nPreferred-Languages: en\n'))
+  }
   app.get('/assets/crypto.js', (c) => c.body(cryptoScript, 200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }))
   app.get(scriptPath, (c) => c.body(script, 200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=31536000, immutable' }))
   app.get('/assets/app-current.js', (c) => c.body(script, 200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }))

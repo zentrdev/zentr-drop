@@ -325,6 +325,7 @@ import { makeKey, encrypt, decrypt, manifestDigest, validateManifest, chunkConte
   const refreshAuth = async () => {
     try {
       const state = await fetchJson('/api/auth/session')
+      if (state.disabled) return
       permanentAllowed = state.permanentAllowed === true
       $('[data-auth-login]').hidden = state.authenticated === true
       $('[data-auth-logout]').hidden = state.authenticated !== true

@@ -1,6 +1,8 @@
+import { loadBrand } from './branding.js'
 import { resolve } from 'node:path'
 
 export interface Config {
+  brand?: ReturnType<typeof loadBrand>
   port: number
   host: string
   publicOrigin: string
@@ -31,6 +33,7 @@ const integer = (name: string, fallback: number, minimum = 1): number => {
 }
 
 export const loadConfig = (overrides: Partial<Config> = {}): Config => ({
+  brand: loadBrand(process.env),
   port: integer('PORT', 8788),
   host: process.env.HOST || '127.0.0.1',
   publicOrigin: (process.env.PUBLIC_ORIGIN || 'http://127.0.0.1:8788').replace(/\/$/, ''),
